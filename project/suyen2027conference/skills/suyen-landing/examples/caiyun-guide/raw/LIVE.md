@@ -101,3 +101,51 @@
 - 2026-11-21：Google Sheet：标签页 w8n2s0i4 接「2027年奇门战略大会 Lead Magnet」（栏位 出生年份、生肖）；我会出席页 3uic2cl9 接主大会「Customer List」。VIP skip 用 Harvard 的 ft 测试会转去 /join，但按钮报名回 deduped 没 ft → 等 aigoal #7。
 - 2026-11-21：VIP 页 oqcbkd0m 顶端加「已经是 VIP？👉 直接加入大会社群」→ /join（在 aigoal #7 上线前，VIP 一点就到社群页）。改前备份 backup-automation-2026-11-20/vip-page-before-banner.json。
 - 2026-11-21：主 funnel VIP 页 4e411c3b（suyen2027-vip）也设 skip-if tags=[vip] → https://2027qimenconference.suyenlim.com/suyen2027-join。Harvard 的 ft 测试会转过去。同样受 aigoal #7 限制（已存在联系人报名没回 ft）。
+
+## 2026-11-25 · Version 2（属鼠新版，独立页，不动 version 1）
+- 新 raw 页 **hbmwuugd**，slug `suyen2027-caiyun-v2`：https://suyen2027-caiyun-v2.aigoal.ai ，也可走 https://2027shengxiaocaifu.suyenlim.com/suyen2027-caiyun-v2
+- 内容 = 正式版（lf1skpvx）复制一份，只把属鼠那一段换成《1. Rat2027_Bilingual.docx》的内容（字不改）。其他 11 个生肖、表单、按钮跟 v1 一样（表单送出仍会真的贴标签）。
+- 生成器：`rat-2027/build_mock.py` + `rat-2027/rt.css`；图片网址 `rat-2027/v2-img-urls.json`（p2/p3/rat 三张因 img_limit 直接嵌在 HTML 里）。
+- version 1（lf1skpvx / 网域首页）完全没动。
+
+## 2026-11-25 · version 1 更新（lf1skpvx）
+- 「同样属X，财路不一样」中间加一行「YYYY 年的你，」：纯 CSS（跟年份卡一样用 #yN_YYYY:checked），没选年份时照旧两行。
+- 每个生肖结果最下面（下载 PDF 下面）加「知道运势之后，下一步该怎么走？」战略大会区块（字照 Reagan 给的）。二维码 → https://2027qimenconference.suyenlim.com；二维码和「扫描二维码，立即报名」可点 = 我会出席（data-cta="whatsapp-attend"）。
+- 上线前备份：scratchpad v1fix/backup-v1-before-1125.json。
+- 印刷版 PDF：指南改回一整张长页，用 print/cap_year.js 按出生年份截（跟访客看到的一样）；后面接结语页。网站「下载 PDF」按钮还是旧截图（还没有新标题和下一步区块）。
+- 2026-11-25：hero 奇门盘上面加 2027 八字表（9时 己巳 / 4日 甲寅 / Feb月 壬寅 / 2027年 丁未，HTML 做的），盘下面加「2027年的年度盘」。12 个生肖都有。
+- 2026-11-25：hero 最上面加该生肖的玉雕照片（用「你的贵人」那张卡的上半部，CSS 背景裁切，没另外上传），下面八字表、奇门盘，三样同宽、同框。等 Reagan 给 iCloud 那份 PDF 的原图再换。
+- 2026-11-25：玉雕生肖照拿掉（Reagan 不要这张）。等她给另外一张牛，放奇门盘下面。
+- 2026-11-25：奇门盘 + 「2027年的年度盘」下面加该生肖的动物图（来自《2027丁未年12生肖 1岁到100岁》docx 的 image3、7–17，白底，裁成 1200×750，内嵌在 HTML 里）。原图存 zodiac-animals/za0–11.png（0=鼠…11=猪）。
+- 2026-11-25：动物图改成透明背景（rembg isnet 抠图），去掉白卡框，只留淡阴影。透明原图 zodiac-animals/zt0–11.png。
+- 2026-11-25：「下一步该怎么走」区块字放大：标题改成大标题（跟各段 h2 一样，后半句红色），问题、「真假混」那句、大会名、落实、日期、五大层面、结尾句都放大。字没改。
+- 2026-11-25：**98 个年份完整版 PDF 上线**（封面、关于、前言、指南长页、结语、服务、Follow us、2 页赞助）。`print/all.sh` 生成，手机版（约 3.5 MB）上传到 bot 档案库，网址表 `raw/pdf98-book-urls.json`（旧的 `pdf98-urls.json` 档案还留着没删）。
+  - 指南页 lf1skpvx「下载 PDF」按钮：`window.PDFBOOK[年份]` 直接下载完整版，同页不跳。
+  - 漏斗第 2 页 ljpbk7zh：98 个下载连结全部换成新档。
+  - 每年用哪组赞助：`print/pairs-98.txt`。
+  - 上线前备份：scratchpad v1fix/backup-g-before-book.json、backup-p2-before-book.json。
+- 2026-11-25：旧的 98 个 PDF（raw/pdf98-urls.json）已从 bot 档案库删掉。现在网站只给完整版（pdf98-book-urls.json）。指南/图片有改，要重跑 print/all.sh → up_book.py → patch_site.py（patch_site 要先改成替换现有 PDFBOOK），再删上一批。
+- 2026-11-25：网页上不显示「下一步该怎么走」区块（#read .nxt{display:none}），PDF 里保留（cap_year.js 截图时强制显示）。
+- 2026-11-26：修「FPX 付不到钱」：指南表单送出（tag 页）回来的 ft 以前没存，按「我会出席」时 attend 报名是 deduped 不回 ft，所以去 VIP 页都没 ft → Xendit need_contact。现在表单的 ft 存进 AG_LEAD.ft / sessionStorage，「我会出席」没拿到新 ft 就用它。重复报名的老客户仍然没有 ft（aigoal 第 7、9 项）。上线前备份 v1fix/backup-before-ftfix.json。
+- 2026-11-26：IG 评论自动回复（au_cyd_comment）关键字加上有空格和繁体的写法：财运 到、财 运到、财 运 到、財運到、財運 到、財 運到、財 運 到、財运到、财運到、財运 到、财運 到（原本只有「财运到」）。只改这一条，其他 37 条没动。
+- 2026-11-26：**VIP 页 FPX / TNG 付不到钱 修好**（生肖 VIP oqcbkd0m + 主漏斗 VIP 4e411c3b）。原因：弹窗选 FPX 时 `/api/pay/checkout-session` 要网址带 `ft`，没有就 409 need_contact →「没发出去」。从生肖指南来的人一定没有 ft（tag 页报名根本不回 ft；我会出席又是 deduped），老客户也没有。
+  - 改法：5 颗「现在升级」钮都改 `data-providers="stripe"`（直接开信用卡，不会再出错）；每颗下面加白色胶囊连结「用网上银行 FPX / Touch 'n Go 付款 →」→ https://app.aigoal.ai/pay/x/6d4a02f6-2165-49da-bf8c-ab4434ca9d72/827d8a6b21092a3d1d（WhatsApp 付款讯息用的同一个 Xendit 页，自己收名字 + WhatsApp，不需要 ft）。底部固定条不放连结。
+  - 测试：Stripe 弹窗正常；FPX 连结能开出 Xendit 付款单（本机连不上 checkout-ui-gateway.xendit.co 所以看不到银行列表，真手机可以）。
+  - 留下的测试联系人：Claude 测试（可删）/ Claude FPX test - delete me，60100000777，claude-fpx-test@example.com。
+  - 备份：scratchpad oto/backup-*-before-fpxfix.json；新版 raw/vip/*.json。
+  - 11-26 早上加的「指南表单 ft 带去 VIP」没有用（tag 页报名不回 ft），留着无害。
+- 2026-11-26：VIP 产品（公司产品「VIP 2027 奇门战略大会」，FPX 付款页 /pay/x/…827d8a6b21092a3d1d 显示的介绍）改成 7 大福利、总价值 RM3,005（照 WhatsApp au_askvip_send 的写法），拿掉 **（付款页不认 markdown）。价钱、付款连结、税都没动。改法：GET /api/company → 改 description → POST /api/company/product。备份 scratchpad oto/backup-company-before-vipdesc.json。
+- 2026-11-26（下午）：VIP 页加「选择付款方式」：5 颗「现在升级」钮改成 <label for="paychk">，按下去先弹出选择（纯 CSS 勾选框，不用 script）：「信用卡 / 借记卡」= 平台 pay-embed（Stripe）；「网上银行 FPX / Touch 'n Go」= Xendit 付款页 /pay/x/…827d8a6b21092a3d1d。之前每颗钮下面的白色 FPX 连结拿掉。两页都改。备份 oto/backup-*-before-chooser.json。
+- 2026-11-26：生肖漏斗 uvlroqgh 弃单提醒 G1/G2/G3 加 override：文字照预设，{sales} 换成 https://2027shengxiaocaifu.suyenlim.com/suyen2027-caiyun-vip（漏斗没挂网域，{sales} 会变成 suyen2027-caiyun-vip.aigoal.ai?ft=…）。代价：连结不带 ft；付款选择页信用卡 / FPX 都不需要 ft。A / AY / A_GATE 没动。POST /api/funnels/{id}/reminders {overrides:{…全部…}}。备份 scratchpad ab/backup-fn-uvlroqgh-before-G.json。
+- 2026-11-26：IG「关注了」之后那条 DM 改短（谢谢关注 + 指南准备好了 + 🎁 领取我的小礼物 + 连结）；au_cyd_send0/1（打字「关注了」的回复）也改成同一段。想做成按钮：aigoal 按钮只能一层，放在「✅ 关注了」按钮里面的 DM 加按钮会被吃掉，所以先用文字连结。约 3 分钟内（06:5x）那条 DM 没有连结，之后已补回。
+- 2026-11-26：新规则 au_cyd_gift（label_added got_caiyun_guide_ig → social_dm「你的小礼物在这里 🎁 点下面领取 👇」+ 按钮「🎁 领取我的小礼物」→ 指南页 utm_content=caiyundao_btn）。测试中：原本「关注了」那条 DM 还留着文字连结当后备；Reagan 用自己 IG 测，按钮有出来就把那条的连结拿掉，没出来就关掉 au_cyd_gift。其他 38 条没动。备份 oto/backup-bots-before-giftrule.json。
+- 2026-11-26：IG 第一条 DM 换成版本 B（讲痛点），Reagan 定稿，最后一句「按「✅ 关注了」👇 马上拿」。按钮不变。
+- 2026-11-26：au_cyd_gift 文字改成「你的《2027 生肖财运指南》准备好了。 / 👇 点击下面领取小礼物」，按钮「🎁 领取我的小礼物」（Reagan 定稿）。
+- 2026-11-26：Reagan 测过按钮可以。「关注了」那条 DM 改成只有「谢谢你的关注 🙏」，连结交给 au_cyd_gift 的「🎁 领取我的小礼物」按钮。打字「关注了」的 au_cyd_send0/1 仍是文字连结版（那两条不能放按钮）。
+- 2026-11-26：IG 第一条 DM 的 3 点改成对照指南内容的建议版：财从哪里来/钱漏在哪里、贵人、同一生肖按出生年份的求财方向。
+- 2026-11-27：「🎁 领取我的小礼物」按钮规则 au_cyd_gift 在真的 IG 上没发出（客户按「关注了」只收到「谢谢你的关注 🙏」）。已关掉 au_cyd_gift，「关注了」那条 DM 改回带连结：谢谢你的关注 🙏 / 你的《2027 生肖财运指南》准备好了。/ 👇 点击下面领取小礼物 / 🎁 连结。11-26 下午 ~ 11-27 早上按「关注了」的人没拿到连结，要手动补。
+  - 没拿到连结的窗口：2026-11-26 07:48 → 11-27 00:01 UTC（马来西亚 11-26 15:48 → 11-27 08:01），约 4 人，名单已私下给 Reagan（客户资料不放 repo）。
+- 2026-11-27：aigoal 上线「要先关注我们的 Instagram 才走这条」。au_cyd_comment 的「✅ 关注了」按钮（bfol2）设 need_follow=true，follow_fail=「好像还没看到你的关注哦 🙏 先关注 @2027suyenlimconference，关注好了再按一次「✅ 关注了」，马上把指南发给你 🎁」。另有步骤条件 ig_follows / ig_not_follows 可用。打字「关注了」的 au_cyd_send0/1 还没检查（不是按钮）。
+- 2026-11-27：堵住不检查关注的路：(1) follow_fail 改成 Reagan 的字「好像还没看到你的关注哦 🙏 / 关注好了再按一次「✅ 关注了」，马上把指南发给你 🎁」；(2) 打字「关注了 / 我已关注，发给我」(au_cyd_send0/1) 不再发连结，改叫客人按「✅ 关注了」按钮；au_cyd_tag0/1 关掉；(3) 生日规则 au_rizhu_comment 的私讯加同一组按钮（👉 去关注 / ✅ 关注了 need_follow），文字改「按下面「✅ 关注了」」，两条提醒改「按上面的「✅ 关注了」」。备份 oto/backup-bots-before-block.json。
+- 2026-11-27：下载 PDF 追踪：新表单页 s9dj2hkx（suyen2027-caiyun-dl，自动贴 download_caiyun）。指南页按「下载 PDF」时用表单资料（AG_LEAD，另存 localStorage ag_lead）报名到这页 → 贴 download_caiyun + 这页的 leads 数 = 下载人数。没填表单的人只会记 cta 事件，不会贴标签。漏斗第 2 页的 98 个下载连结不追踪。测试联系人「Claude test」已贴过一次（要删）。
+- 2026-11-27：98 份 PDF 换成新版：「下一步」新设计（置中大字、6 题靠左、真·假·混图、战略大会 poster、大二维码；网页上隐藏 .nxt2，只在 PDF），每份只 1 页赞助（单数年用组合第 1 个，双数年第 2 个，见 print/sponsor-98.txt），8 页。网址表 raw/pdf98-book-urls.json；上一批 98 份已删。
