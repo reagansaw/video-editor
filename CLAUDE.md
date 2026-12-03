@@ -8,9 +8,9 @@
 |---|---|
 | 横版 16:9 广告（C0001–C0048） | `project/suyen2027conference/HANDOFF.md`（301 行，全部是 Reagan 批注过的，是唯一的规则来源） |
 | 竖版内容片 / reels（C0049–C0060，玫红模板） | `project/suyen2027conference/skills/suyen-content-rose/SKILL.md` |
-| 1:1 上下 banner 版 | `project/suyen2027conference/docs/1比1-上下banner.md` |
-| 落地页 / lead magnet / webinar 报名页 | `project/suyen2027conference/skills/suyen-landing/SKILL.md` |
+| 1:1 上下 banner 版 | `project/suyen2027conference/docs/1比1-上下banner.md` || 落地页 / lead magnet / webinar 报名页 | `project/suyen2027conference/skills/suyen-landing/SKILL.md` |
 | WhatsApp 预热 / 提醒讯息 | `project/suyen2027conference/skills/suyen-whatsapp/SKILL.md` |
+| 每日内容片 → 营销 email（文案、名单分流、发送前检查） | `project/suyen2027conference/skills/daily-content-email-marketing/SKILL.md` |
 | 奇门解盘 1对1 上下格访谈片（4 个版本） | skill `qimen-jiepan-1on1`（`.claude/skills/qimen-jiepan-1on1/`） |
 | 竖版片尾 CTA（留言「正能量」，不带 BGM） | skill `suyen-cta`（`.claude/skills/suyen-cta/`） |
 | 任何新片子要定结构／镜头／节奏（含 webinar、长片） | skill `selling-video-craft`（效果型三段框架、有效画面、赛马） |

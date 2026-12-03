@@ -21,6 +21,10 @@ import { SuyenC59c, framesC59c } from './suyenc/c59c';
 import { SuyenC60, framesC60 } from './suyenc/c60';
 import { SuyenC61, framesC61 } from './suyenc/c61';
 import { SuyenT1711, framesT1711 } from './suyenc/t1711';
+import { SuyenN24A, framesN24A } from './suyenc/n24a';
+import { SuyenN24B, framesN24B } from './suyenc/n24b';
+import { SuyenN24C, framesN24C } from './suyenc/n24c';
+import { CoverN24A, CoverN24B, CoverN24C } from './suyenc/cover_n24';
 import { SuyenT1711A, framesT1711A } from './suyenc/t1711a';
 import { SuyenT1711B, framesT1711B } from './suyenc/t1711b';
 import { SuyenT1711D, framesT1711D } from './suyenc/t1711d';
@@ -74,6 +78,12 @@ export const Root: React.FC = () => (
     <Composition id="SuyenC59c" component={SuyenC59c} durationInFrames={framesC59c} fps={30} width={1080} height={1920} />
     <Composition id="SuyenC60" component={SuyenC60} durationInFrames={framesC60} fps={30} width={1080} height={1920} />
     <Composition id="SuyenC61" component={SuyenC61} durationInFrames={framesC61} fps={30} width={1080} height={1920} />
+    <Composition id="SuyenN24A" component={SuyenN24A} durationInFrames={framesN24A} fps={30} width={1080} height={1920} />
+    <Composition id="SuyenN24B" component={SuyenN24B} durationInFrames={framesN24B} fps={30} width={1080} height={1920} />
+    <Composition id="SuyenN24C" component={SuyenN24C} durationInFrames={framesN24C} fps={30} width={1080} height={1920} />
+    <Composition id="CoverN24A" component={CoverN24A} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="CoverN24B" component={CoverN24B} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="CoverN24C" component={CoverN24C} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="SuyenT1711" component={SuyenT1711} durationInFrames={framesT1711} fps={30} width={1080} height={1920} />
     <Composition id="SuyenT1711A" component={SuyenT1711A} durationInFrames={framesT1711A} fps={30} width={1080} height={1920} />
     <Composition id="SuyenT1711B" component={SuyenT1711B} durationInFrames={framesT1711B} fps={30} width={1080} height={1920} />

@@ -6,7 +6,7 @@ import { bundle } from '@remotion/bundler';
 import { renderMedia, selectComposition } from '@remotion/renderer';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [id, out] = process.argv.slice(2);
-const serveUrl = await bundle({ entryPoint: path.join(root, 'src/index.ts'), publicDir: path.join(root, 'public') });
+const serveUrl = await bundle({ entryPoint: path.join(root, 'src/index.ts'), publicDir: process.env.PUBLIC_DIR ? path.resolve(process.env.PUBLIC_DIR) : path.join(root, 'public') });
 try {
   const composition = await selectComposition({ serveUrl, id, chromiumOptions: { gl: 'angle' } });
   let last = 0;
